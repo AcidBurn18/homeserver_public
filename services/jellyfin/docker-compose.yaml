@@ -1,12 +1,24 @@
-version: '3'
 services:
   jellyfin:
-    image: jellyfin/jellyfin
+    image: jellyfin/jellyfin:latest
     container_name: jellyfin
-    user: 1000:1000
-    network_mode: host
+    user: "${PUID:-1000}:${PGID:-1000}"
+    group_add:
+      - "${RENDER_GID:-109}"
+      - "${VIDEO_GID:-44}"
+    devices:
+      # Intel QuickSync / AMD VA-API hardware acceleration
+      - /dev/dri:/dev/dri
+    environment:
+      - TZ=${TZ:-Etc/UTC}
     volumes:
-      - /yourpath/config:/config
-      - /yourpath/Jellyfin/cache:/cache
-      - /yourpath/Jellyfin/media:/media
+      # Persistent configuration & library database
+      - ${DATA_DIR:-/mnt/storage/appdata/jellyfin}/config:/config
+      # Cache & transcoding scratchpad (put on fast NVMe SSD)
+      - ${DATA_DIR:-/mnt/storage/appdata/jellyfin}/cache:/cache
+      # Media library (movies, tv shows, music, etc.) Put on large HDD or NAS
+      - ${MEDIA_DIR:-/mnt/storage/media}:/media
+    ports:
+      # Direct access port (picked up by Nginx Proxy Manager on host or via docker network)
+      - "8096:8096"
     restart: unless-stopped
