@@ -22,12 +22,12 @@ For me, this repo is both:
 
 ## Highlights
 
-- Clean service-per-folder structure under [`services/`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/services)
-- Shared platform concerns separated into [`platform/`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/platform)
-- Operational scripts isolated in [`ops/scripts/`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/ops/scripts)
+- Clean service-per-folder structure under [`services/`](services)
+- Shared platform concerns separated into [`platform/`](platform)
+- Operational scripts isolated in [`ops/scripts/`](ops/scripts)
 - Docker Compose-first service organization with room for future platform evolution
 - Public-safe repository with sensitive values and internal-only details removed or generalized
-- Architecture and workload documentation under [`docs/architecture.md`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/docs/architecture.md) and [`docs/services.md`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/docs/services.md)
+- Architecture and workload documentation under [`docs/architecture.md`](docs/architecture.md) and [`docs/services.md`](docs/services.md) and [`docs/energy-automation.md`](docs/energy-automation.md) (solar, battery and automation)
 
 ## Architecture Overview
 
@@ -62,7 +62,7 @@ flowchart TD
     C1 --> S
 ```
 
-For the fuller node-by-node architecture and traffic model, see [`docs/architecture.md`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/docs/architecture.md).
+For the fuller node-by-node architecture and traffic model, see [`docs/architecture.md`](docs/architecture.md).
 
 ## Tech Stack
 
@@ -123,17 +123,17 @@ This separation makes the repository easier to navigate and gives it a more prod
 | Uptime Kuma | Service monitoring and uptime checks | Compose |
 | Yacht | Lightweight container management UI | Compose |
 
-For workload placement across the homelab, see [`docs/services.md`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/docs/services.md).
+For workload placement across the homelab, see [`docs/services.md`](docs/services.md).
 
 ## Platform Components
 
 ### DNS
 
-[`platform/dns/unbound/`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/platform/dns/unbound) contains the Unbound deployment and configuration. This represents an important part of the lab because it shows that the setup is not limited to app containers alone; it also includes supporting infrastructure components.
+[`platform/dns/unbound/`](platform/dns/unbound) contains the Unbound deployment and configuration. This represents an important part of the lab because it shows that the setup is not limited to app containers alone; it also includes supporting infrastructure components.
 
 ### Platform Experiments
 
-[`platform/flux/my-cluster/flux-system/`](/Users/iansh/Desktop/Devops-experience/homeserver/homeserver_public/platform/flux/my-cluster/flux-system) contains exploratory GitOps-related files that were part of earlier thinking, not the current primary operating model for the lab.
+[`platform/flux/my-cluster/flux-system/`](platform/flux/my-cluster/flux-system) contains exploratory GitOps-related files that were part of earlier thinking, not the current primary operating model for the lab.
 
 ## DevOps Practices Demonstrated
 
