@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Home Control</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Main content -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <div></div>
+
+                <button
+                    class="theme-button"
+                    aria-label="Toggle theme"
+                >
+                    ☾
+                </button>
+
+            </header>
+
+
+            <div class="content">
+
+                <section class="page-header">
+
+                    <h2>Your Devices</h2>
+
+                    <p>
+                        Control YouTube access on devices in your home
+                    </p>
+
+                </section>
+
+
+                <!-- Add Device -->
+                <section class="add-device-card">
+
+                    <div class="add-device-icon">
+                        +
+                    </div>
+
+                    <div class="add-device-text">
+
+                        <h3>Add a device</h3>
+
+                        <p>
+                            Choose from devices on your network
+                        </p>
+
+                    </div>
+
+                    <div class="add-device-controls">
+
+                        <select id="device-select">
+
+                            <option value="">
+                                Select a device
+                            </option>
+
+                        </select>
+
+                        <button
+                            id="add-device-button"
+                            disabled
+                        >
+                            Add Device
+                            <span>›</span>
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="add-device-message"
+                        class="add-device-message"
+                    ></p>
+
+                </section>
+
+
+                <!-- Devices -->
+                <section
+                    id="devices"
+                    class="devices"
+                >
+                    <p>Loading devices...</p>
+                </section>
+
+
+                <footer class="footer">
+                    ♢ Safe. Simple. Made for Home.
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>

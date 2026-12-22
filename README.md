@@ -115,6 +115,7 @@ This separation makes the repository easier to navigate and gives it a more prod
 | --- | --- | --- |
 | AudioBookShelf | Audiobooks and podcast hosting | Compose, with some experimental platform-related files in the repo |
 | Heimdall | Service dashboard / landing page | Compose |
+| [Home Control](services/home-control) | One-tap YouTube switch on AdGuard Home | Go, Dockerfile, Compose |
 | Jellyfin | Media server | Compose |
 | Navidrome | Music streaming | Compose |
 | Nextcloud | Personal cloud storage and collaboration | Compose |

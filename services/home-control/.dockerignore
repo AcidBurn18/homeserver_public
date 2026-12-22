@@ -1,0 +1,7 @@
+.env
+.git
+.gitignore
+data/devices.json
+README.md
+.DS_Store
+*.log
