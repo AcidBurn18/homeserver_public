@@ -1,0 +1,36 @@
+/* Apple HIG overrides */
+:root {
+  --grid: 8px;
+  --color-primary: #0a84ff;
+  --color-background-dark: #0b111b;
+  --color-surface-dark: #131d29;
+  --color-text-dark: #f1f5f9;
+  --color-muted-dark: #8c98a8;
+  --color-success-dark: #63d98b;
+  --color-danger-dark: #ef7777;
+}
+html[data-theme='dark'] {
+  background: var(--color-background-dark);
+  color: var(--color-text-dark);
+}
+html[data-theme='light'] {
+  background: #ffffff;
+  color: #111827;
+}
+/* Glass‑morphism for cards */
+.add-device-card, .device-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+/* Top bar translucent */
+.topbar {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+}
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
